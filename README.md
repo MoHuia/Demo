@@ -4,10 +4,14 @@
 
 [运行时源码](Assets/Scripts) · [招式配置](Assets/Settings/PlayerAttackSettings.asset) · [训练场场景](Assets/Scenes/TrainingGround.unity)
 
+| 角色属性 | 背包中两件同款音擎的等级 |
+| :---: | :---: |
+| [![训练场角色基础页](Preview/basic.png)](Preview/basic.png) | [![独立强化后的音擎列表](Preview/inventory.png)](Preview/inventory.png) |
+
 ## 运行
 
 1. [下载项目 ZIP](https://github.com/MoHuia/Demo/archive/refs/heads/main.zip) 并解压。使用 Git 的话，请先安装 [Git LFS](https://git-lfs.com/)，克隆后在仓库内执行 `git lfs pull`。
-2. 在 Unity Hub 中添加包含 `Assets`、`Packages`、`ProjectSettings` 的目录，使用 **Unity 2022.3.62f3** 打开。首次导入需要联网解析包依赖。
+2. 在 Unity Hub 中添加包含 `Assets`、`Packages`、`ProjectSettings` 的目录，使用 **Unity 2022.3.62f3** 打开。工程解压后约 3.24 GB，首次导入需要联网解析包依赖。
 3. 打开 `Assets/Scenes/TrainingGround.unity`，点击 **Play**，在 Game 窗口内操作。
 
 | 按键 | 操作 |
@@ -23,7 +27,7 @@
 
 新存档中有两件相同的橙色音擎。按 **B** 打开背包，选中其中一件，点击「查看」再「强化」。回到列表，另一件仍是 0 级。
 
-关闭背包，按 **C** 进入「装备」，点击中央音擎槽。在两件音擎之间切换，观察攻击力变化。回到训练场后再退出并重新进入 Play，检查装备和强化等级是否保留。
+关闭背包，按 **C** 进入「装备」，点击中央音擎槽。分别装备这两件音擎，观察攻击力变化。回到训练场后再退出并重新进入 Play，检查装备和强化等级是否保留。
 
 ## 代码入口
 
