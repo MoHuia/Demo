@@ -1,0 +1,271 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4425e22ac53464b890283f600e9907, type: 3}
+  m_Name: PlayerAttackSettings
+  m_EditorClassIdentifier: 
+  normalCombo:
+  - animation: Base Layer.Attack01
+    recoveryAnimation: Base Layer.Attack01End
+    chainTime: 0.4
+    hits:
+    - timing:
+        frame: 12
+        targetStopFrames: 5
+        attackerStopFrames: 3
+      shakeAngle: 60
+      actionShakeRadius: 0
+      cylinderRadius: 0
+      cylinderForward: 0
+  - animation: Base Layer.Attack02
+    recoveryAnimation: Base Layer.Attack02End
+    chainTime: 0.4
+    hits:
+    - timing:
+        frame: 10
+        targetStopFrames: 5
+        attackerStopFrames: 3
+      shakeAngle: 165
+      actionShakeRadius: 0
+      cylinderRadius: 0
+      cylinderForward: 0
+  - animation: Base Layer.Attack03
+    recoveryAnimation: Base Layer.Attack03End
+    chainTime: 0.4
+    hits:
+    - timing:
+        frame: 8
+        targetStopFrames: 3
+        attackerStopFrames: 5
+      shakeAngle: 135
+      actionShakeRadius: 0.15
+      cylinderRadius: 0
+      cylinderForward: 0
+    - timing:
+        frame: 10
+        targetStopFrames: 5
+        attackerStopFrames: 3
+      shakeAngle: 135
+      actionShakeRadius: 0
+      cylinderRadius: 0
+      cylinderForward: 0
+  - animation: Base Layer.Attack04
+    recoveryAnimation: Base Layer.Attack04End
+    chainTime: 0.4
+    hits:
+    - timing:
+        frame: 10
+        targetStopFrames: 3
+        attackerStopFrames: 5
+      shakeAngle: 90
+      actionShakeRadius: 0
+      cylinderRadius: 0
+      cylinderForward: 0
+    - timing:
+        frame: 19
+        targetStopFrames: 3
+        attackerStopFrames: 5
+      shakeAngle: 180
+      actionShakeRadius: 0
+      cylinderRadius: 0
+      cylinderForward: 0
+    - timing:
+        frame: 43
+        targetStopFrames: 7
+        attackerStopFrames: 6
+      shakeAngle: 270
+      actionShakeRadius: 0.25
+      cylinderRadius: 2
+      cylinderForward: 0.5
+  - animation: Base Layer.Attack05
+    recoveryAnimation: Base Layer.Attack05End
+    chainTime: 0.8
+    hits:
+    - timing:
+        frame: 9
+        targetStopFrames: 3
+        attackerStopFrames: 5
+      shakeAngle: 90
+      actionShakeRadius: 0
+      cylinderRadius: 0
+      cylinderForward: 0
+    - timing:
+        frame: 14
+        targetStopFrames: 3
+        attackerStopFrames: 5
+      shakeAngle: 90
+      actionShakeRadius: 0
+      cylinderRadius: 0
+      cylinderForward: 0
+    - timing:
+        frame: 35
+        targetStopFrames: 2
+        attackerStopFrames: 4
+      shakeAngle: 270
+      actionShakeRadius: 0
+      cylinderRadius: 0
+      cylinderForward: 0
+    - timing:
+        frame: 38
+        targetStopFrames: 7
+        attackerStopFrames: 6
+      shakeAngle: 270
+      actionShakeRadius: 0.25
+      cylinderRadius: 2.3
+      cylinderForward: 0
+  enhancedEnergyCost: 50
+  normalSpecial:
+    start:
+      animation: Base Layer.SpecialAttackStart
+      hits:
+      - timing:
+          frame: 13
+          targetStopFrames: 4
+          attackerStopFrames: 2
+        damageScale: 0.228
+        fanRadius: 2.3
+        boxDepth: 0
+        heavy: 0
+        shakeRadius: 0
+        shakeAngle: 90
+    attack:
+      animation: Base Layer.SpecialAttack
+      hits:
+      - timing:
+          frame: 6
+          targetStopFrames: 3
+          attackerStopFrames: 5
+        damageScale: 0.2715
+        fanRadius: 0
+        boxDepth: 2.4
+        heavy: 0
+        shakeRadius: 0.25
+        shakeAngle: 90
+      - timing:
+          frame: 8
+          targetStopFrames: 11
+          attackerStopFrames: 11
+        damageScale: 0.2715
+        fanRadius: 0
+        boxDepth: 2.5
+        heavy: 1
+        shakeRadius: 0
+        shakeAngle: 90
+    recovery:
+      animation: Base Layer.SpecialAttackEnd
+      hits: []
+    startDodgeEndFrame: -1
+    attackDodgeStartFrame: 0
+    attackNormalCancelFrame: 15
+    attackSpecialCancelFrame: 21
+    recoveryAttackCancelFrame: 0
+    recoveryMoveCancelFrame: 14
+    recoveryInvulnerableFrames: 0
+    attackCameraFrame: 2
+  enhancedSpecial:
+    start:
+      animation: Base Layer.ExSpecialAttackStart
+      hits:
+      - timing:
+          frame: 14
+          targetStopFrames: 4
+          attackerStopFrames: 2
+        damageScale: 0.841333
+        fanRadius: 2.3
+        boxDepth: 0
+        heavy: 0
+        shakeRadius: 0
+        shakeAngle: 90
+      - timing:
+          frame: 24
+          targetStopFrames: 4
+          attackerStopFrames: 2
+        damageScale: 0.841333
+        fanRadius: 2.3
+        boxDepth: 0
+        heavy: 0
+        shakeRadius: 0
+        shakeAngle: 90
+      - timing:
+          frame: 36
+          targetStopFrames: 4
+          attackerStopFrames: 2
+        damageScale: 0.841333
+        fanRadius: 0
+        boxDepth: 2.4
+        heavy: 0
+        shakeRadius: 0.15
+        shakeAngle: 90
+    attack:
+      animation: Base Layer.ExSpecialAttack
+      hits:
+      - timing:
+          frame: 11
+          targetStopFrames: 3
+          attackerStopFrames: 5
+        damageScale: 1.4095
+        fanRadius: 2.3
+        boxDepth: 0
+        heavy: 0
+        shakeRadius: 0
+        shakeAngle: 90
+      - timing:
+          frame: 12
+          targetStopFrames: 11
+          attackerStopFrames: 11
+        damageScale: 1.4095
+        fanRadius: 2.4
+        boxDepth: 0
+        heavy: 1
+        shakeRadius: 0.3
+        shakeAngle: 210
+    recovery:
+      animation: Base Layer.ExSpecialAttackEnd
+      hits: []
+    startDodgeEndFrame: 22
+    attackDodgeStartFrame: 26
+    attackNormalCancelFrame: -1
+    attackSpecialCancelFrame: -1
+    recoveryAttackCancelFrame: 6
+    recoveryMoveCancelFrame: 36
+    recoveryInvulnerableFrames: 6
+    attackCameraFrame: 8
+  dodgeCounter:
+    hits:
+    - frame: 10
+      targetStopFrames: 2
+      attackerStopFrames: 4
+    - frame: 12
+      targetStopFrames: 2
+      attackerStopFrames: 4
+    - frame: 14
+      targetStopFrames: 7
+      attackerStopFrames: 6
+    damageScale: 0.33333334
+    invulnerableFrames: 22
+    dashCancelFrame: 16
+    attackCancelTime: 0.45
+    recoveryFrame: 70
+    shakeFrame: 11
+    shakeRadius: 0.15
+  dodgeRush:
+    hit:
+      frame: 8
+      targetStopFrames: 5
+      attackerStopFrames: 3
+    damageScale: 1
+    targetRange: 5
+    attackCancelFrame: 30
+    recoveryFrame: 44
+    shakeFrame: 4
+    shakeRadius: 0.25
+  actionShakeFrequency: 20
+  actionShakeDuration: 0.6

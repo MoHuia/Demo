@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 
+// 有目标进入追击范围时判断距离。远了就追，近了就转向并等待攻击条件。
 public class IdleEnemyState : EnemyState
 {
     protected override void OnEnter(Enemy enemy)

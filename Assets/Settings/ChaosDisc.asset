@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b11828f68d9aeb844ae7e69bab10aa41, type: 3}
+  m_Name: ChaosDisc
+  m_EditorClassIdentifier: 
+  icon: {fileID: 21300000, guid: ee3375ff1f4dcc74ea5604e6d22a5700, type: 3}
+  attackBonus: 1
+  defenseBonus: 2
+  displayName: "\u6DF7\u6C8C\u7235\u58EB"
+  id: disc_chaos_jazz
+  previewVideo: {fileID: 0}
+  attackPerLevel: 0
+  defensePerLevel: 0
+  growth: {fileID: 11400000, guid: 996d5525fdee0b1458314d48eb4a1607, type: 2}
+  slotIcon: {fileID: 21300000, guid: 5c00ba0d6c2314a4185d08e8ea011d59, type: 3}

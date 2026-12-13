@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 492c5f03fc8a33546a3dd19e0f5d8167
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 'Reference assets: RoleInfoPageTextBGLoop (26-second size curve; approximately
+    13-second texture cycle), RoleInfoPageIMGBGLoop (2.5-second cycle). Demo uses
+    independent periodic translation. Full reference: analysis/CharacterPanelBackground/README.md'
+  assetBundleName: 
+  assetBundleVariant: 

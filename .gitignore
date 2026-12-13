@@ -16,3 +16,11 @@
 *.pidb
 *.booproj
 *.unityproj
+
+/Assets/Editor/
+/Assets/Editor.meta
+/Assets/Tests/
+/Assets/Tests.meta
+/Assets/Screenshots/
+/Assets/Screenshots.meta
+*.log

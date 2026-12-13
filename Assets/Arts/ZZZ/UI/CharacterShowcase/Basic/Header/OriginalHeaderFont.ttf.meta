@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: ee8299b53feb88e47b5877e3683ad4cd
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - yinpinhongmengtijianfan
+  fallbackFontReferences: []
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: Original inpinhongmengti | CAB-3857f47cf82607928e82266ddb0757ba | Font
+    PathID 6988500540307166791
+  assetBundleName: 
+  assetBundleVariant: 

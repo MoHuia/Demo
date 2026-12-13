@@ -1,41 +1,52 @@
 // Based on Unity URP 14 Lit shader (Unity Companion License).
 // Added a Demo planar reflection; retained source lighting and material maps.
+// 基于 URP Lit 的训练场地板材质，Demo 的平面倒影加在前向 Pass。
 Shader "Demo/Training Floor"
 {
     Properties
     {
         // Specular vs Metallic workflow
+        // 下面先声明 URP Lit 的材质输入。着色工作流可以使用金属度或高光颜色。
         _WorkflowMode("WorkflowMode", Float) = 1.0
 
+        // 基础贴图及乘上的颜色决定表面底色，_Cutoff 供开启 Alpha 裁剪的材质使用。
         [MainTexture] _BaseMap("Albedo", 2D) = "white" {}
         [MainColor] _BaseColor("Color", Color) = (1,1,1,1)
 
         _Cutoff("Alpha Cutoff", Range(0.0, 1.0)) = 0.5
 
+        // 光滑度决定高光锐度，另有通道选项决定从哪里读取贴图的光滑度。
         _Smoothness("Smoothness", Range(0.0, 1.0)) = 0.5
         _SmoothnessTextureChannel("Smoothness texture channel", Float) = 0
 
+        // 金属工作流用金属度及贴图控制高光表现。
         _Metallic("Metallic", Range(0.0, 1.0)) = 0.0
         _MetallicGlossMap("Metallic", 2D) = "white" {}
 
+        // 高光工作流可直接用高光颜色和贴图来设置反射。
         _SpecColor("Specular", Color) = (0.2, 0.2, 0.2)
         _SpecGlossMap("Specular", 2D) = "white" {}
 
         [ToggleOff] _SpecularHighlights("Specular Highlights", Float) = 1.0
         [ToggleOff] _EnvironmentReflections("Environment Reflections", Float) = 1.0
 
+        // 法线贴图及强度提供表面小凹凸的光照细节。
         _BumpScale("Scale", Float) = 1.0
         _BumpMap("Normal Map", 2D) = "bump" {}
 
+        // 高度贴图与比例用于按视线改变贴图采样位置。
         _Parallax("Scale", Range(0.005, 0.08)) = 0.005
         _ParallaxMap("Height Map", 2D) = "black" {}
 
+        // 环境遮蔽贴图和强度主要控制间接光被遮挡的程度。
         _OcclusionStrength("Strength", Range(0.0, 1.0)) = 1.0
         _OcclusionMap("Occlusion", 2D) = "white" {}
 
+        // 自发光颜色和贴图控制表面自身发出的亮度。
         [HDR] _EmissionColor("Color", Color) = (0,0,0)
         _EmissionMap("Emission", 2D) = "white" {}
 
+        // 细节贴图和其倍率提供第二层颜色及法线变化，可用遮罩限制区域。
         _DetailMask("Detail Mask", 2D) = "white" {}
         _DetailAlbedoMapScale("Scale", Range(0.0, 2.0)) = 1.0
         _DetailAlbedoMap("Detail Albedo x2", 2D) = "linearGrey" {}
@@ -47,6 +58,7 @@ Shader "Demo/Training Floor"
         [HideInInspector] _ClearCoatSmoothness("_ClearCoatSmoothness", Float) = 0.0
 
         // Blending state
+        // 这些参数传给前向 Pass，决定透明工作方式、面剔除、混合与深度写入。
         _Surface("__surface", Float) = 0.0
         _Blend("__blend", Float) = 0.0
         _Cull("__cull", Float) = 2.0
@@ -170,8 +182,11 @@ Shader "Demo/Training Floor"
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
+            // 倒影相机提供纹理、视图投影矩阵和可用标记。
             TEXTURE2D(_TrainingReflectionTex);SAMPLER(sampler_TrainingReflectionTex);
+            // 镜像相机的 GPU 投影 × 视图矩阵，把世界点转换到倒影裁剪空间。
             float4x4 _TrainingReflectionVP;
+            // Ready 由脚本标记本帧是否有倒影，Strength 是材质混入时的基础倍率。
             float _TrainingReflectionReady,_TrainingReflectionStrength;
             void TrainingFloorFragment(Varyings input, out half4 outColor:SV_Target0
             #ifdef _WRITE_RENDERING_LAYERS
@@ -184,16 +199,19 @@ Shader "Demo/Training Floor"
                 #endif
                 );
                 #if defined(REQUIRES_WORLD_SPACE_POS_INTERPOLATOR)
+                // 把地板像素的世界坐标投到倒影相机，再换算成贴图 UV。
                 float4 clip=mul(_TrainingReflectionVP,float4(input.positionWS,1));
                 float2 uv=clip.xy/max(.0001,clip.w)*.5+.5;
                 #if UNITY_UV_STARTS_AT_TOP
                 uv.y=1-uv.y;
                 #endif
                 half inBounds=all(uv>0)&&all(uv<1)&&clip.w>0;
+                // 从较低分辨率的 mip 取柔和倒影。视线越贴近地面，菲涅耳权重越高。
                 half3 refl=SAMPLE_TEXTURE2D_LOD(_TrainingReflectionTex,sampler_TrainingReflectionTex,uv,3.0).rgb;
                 half facing=saturate(dot(normalize(input.normalWS),GetWorldSpaceNormalizeViewDir(input.positionWS)));
                 half fresnel=.35+.65*pow(1-facing,3);
                 half amount=_TrainingReflectionStrength*_TrainingReflectionReady*inBounds*fresnel;
+                // 根据倒影是否可用、采样范围和强度，在 Lit 颜色上混入倒影。
                 outColor.rgb=lerp(outColor.rgb,refl,amount);
                 #endif
             }
